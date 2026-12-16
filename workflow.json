@@ -1,5 +1,5 @@
 {
-  "name": "workflow_v2",
+  "name": "workflow_v2 copy",
   "nodes": [
     {
       "parameters": {
@@ -11,16 +11,18 @@
           ]
         },
         "filters": {
-          "q": ""
+          "labelIds": [
+            "Label_1765249499428430991"
+          ]
         }
       },
       "type": "n8n-nodes-base.gmailTrigger",
       "typeVersion": 1.3,
       "position": [
-        -192,
-        96
+        -416,
+        -64
       ],
-      "id": "9a9166a7-3a68-43cd-8d45-c86f2f5691e8",
+      "id": "6a58170f-bc3f-45a0-823a-8abf0332e890",
       "name": "Gmail Trigger",
       "credentials": {
         "gmailOAuth2": {
@@ -39,12 +41,12 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        32,
-        96
+        -192,
+        -64
       ],
-      "id": "1b1bbd15-2ad5-40a2-a008-15f0952be2fb",
+      "id": "e8c7095d-27ca-4f82-b2e3-a0a019e2e0f6",
       "name": "Get a message",
-      "webhookId": "de167525-473f-4a9b-bb97-07307ab533fd",
+      "webhookId": "77a10400-d36a-42bd-b239-2606966436be",
       "credentials": {
         "gmailOAuth2": {
           "id": "y9zhgsRyPBAOBXYW",
@@ -99,10 +101,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        256,
-        96
+        32,
+        -64
       ],
-      "id": "1ac7d8fd-7f79-4e4a-b4fa-6fcb1eec9815",
+      "id": "8f94210e-d496-4c4f-95e7-a341adf3dba4",
       "name": "Normalize Email"
     },
     {
@@ -126,10 +128,10 @@
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.1,
       "position": [
-        416,
-        96
+        192,
+        -64
       ],
-      "id": "fe9584c3-fa6c-4a1b-a46b-4a5104d878f6",
+      "id": "8c1e9d79-5184-441a-a0b9-7c8c884f8b90",
       "name": "Message a model",
       "retryOnFail": true,
       "credentials": {
@@ -146,10 +148,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        752,
-        96
+        528,
+        -64
       ],
-      "id": "e6a006e1-83cc-446e-8698-43390659cd17",
+      "id": "2fed46e6-dfcb-40b6-9f6b-d9e57efec780",
       "name": "Parse AI Output"
     },
     {
@@ -346,10 +348,10 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        1072,
-        224
+        848,
+        64
       ],
-      "id": "164ef2c8-158b-47f8-8a15-c9c1581283bb",
+      "id": "99a6cb75-69c1-4094-9595-57c0715e7843",
       "name": "Append or update row in sheet",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -443,11 +445,171 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        1056,
-        -96
+        848,
+        -256
       ],
-      "id": "cd83c651-15da-4599-bf05-163ca12cc330",
+      "id": "15cfedd0-2ac1-4f2a-b596-c8cad3927f11",
       "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": "rk.gopika34+engineering@gmail.com",
+        "subject": "=[FeedbackRadar] {{ $json.severity.toUpperCase() }} BUG \n {{ $json.product }} \n {{ $json.subject }}",
+        "message": "=Summary: {{ $json.summary }}<br>\nProduct: {{ $json.product }}<br>\nSeverity: {{ $json.severity }}<br>\nCustomer: {{ $json.customer_email }}<br>\nSuggested reply: {{ $json.suggested_reply }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        -576
+      ],
+      "id": "e5a63910-4239-4858-a03f-0008a3c4faa6",
+      "name": "Alert Engineering",
+      "webhookId": "551eb182-68ad-4f89-817d-f7dececed25e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "y9zhgsRyPBAOBXYW",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "rk.gopika34+product@gmail.com",
+        "subject": "=[FeedbackRadar] {{ $json.severity.toUpperCase() }} BUG \n {{ $json.product }} \n {{ $json.subject }}",
+        "message": "=Summary: {{ $json.summary }}<br>\nProduct: {{ $json.product }}<br>\nSeverity: {{ $json.severity }}<br>\nCustomer: {{ $json.customer_email }}<br>\nSuggested reply: {{ $json.suggested_reply }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        -384
+      ],
+      "id": "220f68b8-52dc-40ff-9059-5fa340fcdd71",
+      "name": "Alert Product",
+      "webhookId": "9c6dd726-4ccb-4bcb-9e38-785cfe4d7e5e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "y9zhgsRyPBAOBXYW",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "rk.gopika34+support@gmail.com",
+        "subject": "=[FeedbackRadar] {{ $json.severity.toUpperCase() }} BUG \n {{ $json.product }} \n {{ $json.subject }}",
+        "message": "=Summary: {{ $json.summary }}<br>\nProduct: {{ $json.product }}<br>\nSeverity: {{ $json.severity }}<br>\nCustomer: {{ $json.customer_email }}<br>\nSuggested reply: {{ $json.suggested_reply }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        -208
+      ],
+      "id": "07c28890-4324-4823-858d-cc882b6ddaf2",
+      "name": "Alert Support",
+      "webhookId": "abeef569-5310-48f7-92bf-300228027b6d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "y9zhgsRyPBAOBXYW",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# WORKFLOW 1: CUSTOMER FEEDBACK INTELLIGENCE",
+        "height": 112,
+        "width": 976
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -432,
+        -416
+      ],
+      "id": "5cac619a-8127-439f-bdd4-0310f8ea1b0d",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# WORKFLOW 2: WEEKLY FEEDBACK DIGEST\n",
+        "height": 112,
+        "width": 944
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        432
+      ],
+      "id": "3d6469bf-fbbb-4b36-a74c-a905fb56fe37",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/18UBt-NDM5Zf8wj0wQx6XtZPW1_2zhFbeRgSQI8Udb38/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Feedback",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18UBt-NDM5Zf8wj0wQx6XtZPW1_2zhFbeRgSQI8Udb38/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -128,
+        704
+      ],
+      "id": "95e617a3-0068-40e5-90fe-ed0558b281a2",
+      "name": "Read feedback log",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8BeUYh5qvCFr4loW",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -400,
+        704
+      ],
+      "id": "e7e415a7-5b42-43f1-b474-9ab19f8e9114",
+      "name": "Every Monday 9 AM"
     }
   ],
   "pinData": {},
@@ -514,9 +676,43 @@
     },
     "Switch": {
       "main": [
-        [],
-        [],
+        [
+          {
+            "node": "Alert Engineering",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert Product",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert Support",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read feedback log": {
+      "main": [
         []
+      ]
+    },
+    "Every Monday 9 AM": {
+      "main": [
+        [
+          {
+            "node": "Read feedback log",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
@@ -526,11 +722,11 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "95f9be84-dbb0-4bb2-91db-7233aad9da19",
+  "versionId": "9839d561-bc61-4042-93cd-2ba17560a14f",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f7432ea83f3ef50b37c817fa24d60489f449d3c22556251d82b4d09763c34a63"
   },
-  "id": "UILEyJ9j5YKN9ASW",
+  "id": "wtLdqYAqvBBQueLY",
   "tags": []
 }
