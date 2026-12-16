@@ -558,6 +558,29 @@
     },
     {
       "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -416,
+        752
+      ],
+      "id": "6c15e17f-e6d3-4dc9-81e3-368122c59e45",
+      "name": "Every Monday 9 AM"
+    },
+    {
+      "parameters": {
         "documentId": {
           "__rl": true,
           "value": "https://docs.google.com/spreadsheets/d/18UBt-NDM5Zf8wj0wQx6XtZPW1_2zhFbeRgSQI8Udb38/edit?gid=0#gid=0",
@@ -575,10 +598,10 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -128,
-        704
+        -144,
+        752
       ],
-      "id": "95e617a3-0068-40e5-90fe-ed0558b281a2",
+      "id": "c6b91380-cd39-45f4-af13-cca2caf2a129",
       "name": "Read feedback log",
       "alwaysOutputData": true,
       "credentials": {
@@ -590,26 +613,52 @@
     },
     {
       "parameters": {
-        "rule": {
-          "interval": [
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "models/gemini-3.5-flash-lite"
+        },
+        "messages": {
+          "values": [
             {
-              "field": "weeks",
-              "triggerAtDay": [
-                1
-              ],
-              "triggerAtHour": 9
+              "content": "=You are a product analyst writing the opening of a weekly customer-feedback digest.\n\nThe JSON between <stats> tags is aggregate data for the last 7 days. Use ONLY these numbers. Never invent figures, customers or causes.\n\nReturn ONLY one valid JSON object with exactly these keys:\n- headline: one sentence summarising the week\n- insights: array of exactly 3 short strings, each a specific observation about trends, risks or patterns in the data\n- recommended_focus: one sentence on what the product team should look at first\n\nNo Markdown fences, no extra keys, no explanations.\n\n<stats>\n{{ JSON.stringify($json.ai_input) }}\n</stats>"
             }
           ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        288,
+        752
+      ],
+      "id": "0051f1a7-cce4-4c30-9a5a-f6dce308a45a",
+      "name": "Weekly Insights",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "amrRIMKnjZ6K4lsX",
+          "name": "Google Gemini(PaLM) Api account"
         }
       },
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.3,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json).filter(r => r && r.email_id);\nconst now = Date.now(), DAY = 86400000;\nconst when = r => { const t = new Date(r.processed_at || r.received_at).getTime(); return isNaN(t) ? null : t; };\nconst isTrue = v => String(v).toLowerCase() === 'true';\nconst inWindow = (r, from, to) => { const t = when(r); return t !== null && (now - t) >= from * DAY && (now - t) < to * DAY; };\n\nconst cur  = rows.filter(r => inWindow(r, 0, 7));\nconst prev = rows.filter(r => inWindow(r, 7, 14));\n\nconst tally = (arr, key, skip = []) => {\n  const m = {};\n  for (const r of arr) {\n    const k = String(r[key] ?? '').trim().toLowerCase() || 'unknown';\n    if (skip.includes(k)) continue;\n    m[k] = (m[k] || 0) + 1;\n  }\n  return m;\n};\nconst topN = (m, n = 5) => Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n).map(([name, count]) => ({ name, count }));\n\nconst issuesPrev = tally(prev, 'issue_group', ['none', 'unknown']);\nconst top_issues = topN(tally(cur, 'issue_group', ['none', 'unknown'])).map(i => ({ ...i, last_week: issuesPrev[i.name] || 0 }));\nconst top_products = topN(tally(cur, 'product', ['unknown']));\n\nconst brief = r => ({ subject: r.subject, product: r.product, severity: r.severity, summary: r.summary, customer: r.customer_email });\nconst urgent_items = cur.filter(r => ['critical', 'high'].includes(String(r.severity).toLowerCase())).slice(0, 8).map(brief);\nconst churn_items  = cur.filter(r => isTrue(r.churn_risk)).slice(0, 8).map(brief);\n\nconst total = cur.length, total_last_week = prev.length;\nconst change_pct = total_last_week === 0 ? null : Math.round((total - total_last_week) / total_last_week * 100);\n\nconst stats = {\n  period_start: new Date(now - 7 * DAY).toISOString().slice(0, 10),\n  period_end: new Date(now).toISOString().slice(0, 10),\n  total, total_last_week, change_pct,\n  by_category: tally(cur, 'category'),\n  by_severity: tally(cur, 'severity'),\n  by_sentiment: tally(cur, 'sentiment'),\n  top_products, top_issues,\n  review_pending: cur.filter(r => isTrue(r.review_required)).length,\n  churn_count: cur.filter(r => isTrue(r.churn_risk)).length,\n  urgent_items, churn_items\n};\n\n// the AI will only see totals, never raw customer text\nconst ai_input = { ...stats };\ndelete ai_input.urgent_items; delete ai_input.churn_items;\n\nreturn [{ json: { stats, ai_input } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
-        -400,
-        704
+        64,
+        752
       ],
-      "id": "e7e415a7-5b42-43f1-b474-9ab19f8e9114",
-      "name": "Every Monday 9 AM"
+      "id": "613effe4-8472-4c6c-9599-9ba8b47422f1",
+      "name": "Calculate Weekly Stats"
     }
   ],
   "pinData": {},
@@ -699,16 +748,38 @@
         ]
       ]
     },
-    "Read feedback log": {
-      "main": [
-        []
-      ]
-    },
     "Every Monday 9 AM": {
       "main": [
         [
           {
             "node": "Read feedback log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read feedback log": {
+      "main": [
+        [
+          {
+            "node": "Calculate Weekly Stats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Insights": {
+      "main": [
+        []
+      ]
+    },
+    "Calculate Weekly Stats": {
+      "main": [
+        [
+          {
+            "node": "Weekly Insights",
             "type": "main",
             "index": 0
           }
@@ -722,7 +793,7 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "9839d561-bc61-4042-93cd-2ba17560a14f",
+  "versionId": "feae73b0-17bf-4ba9-a350-2c765c12a43d",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f7432ea83f3ef50b37c817fa24d60489f449d3c22556251d82b4d09763c34a63"
