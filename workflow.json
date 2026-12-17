@@ -1,5 +1,5 @@
 {
-  "name": "workflow_v2 copy",
+  "name": "workflow_v2",
   "nodes": [
     {
       "parameters": {
@@ -22,7 +22,7 @@
         -416,
         -64
       ],
-      "id": "6a58170f-bc3f-45a0-823a-8abf0332e890",
+      "id": "9a9166a7-3a68-43cd-8d45-c86f2f5691e8",
       "name": "Gmail Trigger",
       "credentials": {
         "gmailOAuth2": {
@@ -44,9 +44,9 @@
         -192,
         -64
       ],
-      "id": "e8c7095d-27ca-4f82-b2e3-a0a019e2e0f6",
+      "id": "1b1bbd15-2ad5-40a2-a008-15f0952be2fb",
       "name": "Get a message",
-      "webhookId": "77a10400-d36a-42bd-b239-2606966436be",
+      "webhookId": "de167525-473f-4a9b-bb97-07307ab533fd",
       "credentials": {
         "gmailOAuth2": {
           "id": "y9zhgsRyPBAOBXYW",
@@ -104,7 +104,7 @@
         32,
         -64
       ],
-      "id": "8f94210e-d496-4c4f-95e7-a341adf3dba4",
+      "id": "1ac7d8fd-7f79-4e4a-b4fa-6fcb1eec9815",
       "name": "Normalize Email"
     },
     {
@@ -131,7 +131,7 @@
         192,
         -64
       ],
-      "id": "8c1e9d79-5184-441a-a0b9-7c8c884f8b90",
+      "id": "fe9584c3-fa6c-4a1b-a46b-4a5104d878f6",
       "name": "Message a model",
       "retryOnFail": true,
       "credentials": {
@@ -151,7 +151,7 @@
         528,
         -64
       ],
-      "id": "2fed46e6-dfcb-40b6-9f6b-d9e57efec780",
+      "id": "e6a006e1-83cc-446e-8698-43390659cd17",
       "name": "Parse AI Output"
     },
     {
@@ -351,7 +351,7 @@
         848,
         64
       ],
-      "id": "99a6cb75-69c1-4094-9595-57c0715e7843",
+      "id": "164ef2c8-158b-47f8-8a15-c9c1581283bb",
       "name": "Append or update row in sheet",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -448,7 +448,7 @@
         848,
         -256
       ],
-      "id": "15cfedd0-2ac1-4f2a-b596-c8cad3927f11",
+      "id": "cd83c651-15da-4599-bf05-163ca12cc330",
       "name": "Switch"
     },
     {
@@ -463,12 +463,12 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        1248,
-        -576
+        1200,
+        -592
       ],
-      "id": "e5a63910-4239-4858-a03f-0008a3c4faa6",
+      "id": "31673d89-03a2-4005-8c41-524ca1b37c9d",
       "name": "Alert Engineering",
-      "webhookId": "551eb182-68ad-4f89-817d-f7dececed25e",
+      "webhookId": "a185dd92-a2cd-4d10-98f2-4daa8a2be2b3",
       "credentials": {
         "gmailOAuth2": {
           "id": "y9zhgsRyPBAOBXYW",
@@ -488,12 +488,12 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        1248,
-        -384
+        1216,
+        -416
       ],
-      "id": "220f68b8-52dc-40ff-9059-5fa340fcdd71",
+      "id": "38b0c27a-02f4-4147-a832-1b88a984c232",
       "name": "Alert Product",
-      "webhookId": "9c6dd726-4ccb-4bcb-9e38-785cfe4d7e5e",
+      "webhookId": "a185dd92-a2cd-4d10-98f2-4daa8a2be2b3",
       "credentials": {
         "gmailOAuth2": {
           "id": "y9zhgsRyPBAOBXYW",
@@ -513,48 +513,18 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        1248,
-        -208
+        1216,
+        -224
       ],
-      "id": "07c28890-4324-4823-858d-cc882b6ddaf2",
+      "id": "da21b703-a4c6-4ff2-a73c-dada0f421fb9",
       "name": "Alert Support",
-      "webhookId": "abeef569-5310-48f7-92bf-300228027b6d",
+      "webhookId": "a185dd92-a2cd-4d10-98f2-4daa8a2be2b3",
       "credentials": {
         "gmailOAuth2": {
           "id": "y9zhgsRyPBAOBXYW",
           "name": "Gmail account"
         }
       }
-    },
-    {
-      "parameters": {
-        "content": "# WORKFLOW 1: CUSTOMER FEEDBACK INTELLIGENCE",
-        "height": 112,
-        "width": 976
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -432,
-        -416
-      ],
-      "id": "5cac619a-8127-439f-bdd4-0310f8ea1b0d",
-      "name": "Sticky Note"
-    },
-    {
-      "parameters": {
-        "content": "# WORKFLOW 2: WEEKLY FEEDBACK DIGEST\n",
-        "height": 112,
-        "width": 944
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -416,
-        432
-      ],
-      "id": "3d6469bf-fbbb-4b36-a74c-a905fb56fe37",
-      "name": "Sticky Note1"
     },
     {
       "parameters": {
@@ -574,9 +544,9 @@
       "typeVersion": 1.3,
       "position": [
         -416,
-        752
+        704
       ],
-      "id": "6c15e17f-e6d3-4dc9-81e3-368122c59e45",
+      "id": "3f87d48b-dd91-4916-b584-b93af29c6357",
       "name": "Every Monday 9 AM"
     },
     {
@@ -599,9 +569,9 @@
       "typeVersion": 4.7,
       "position": [
         -144,
-        752
+        704
       ],
-      "id": "c6b91380-cd39-45f4-af13-cca2caf2a129",
+      "id": "9e12ae3c-0b4d-4434-8a70-205aa2a25555",
       "name": "Read feedback log",
       "alwaysOutputData": true,
       "credentials": {
@@ -633,9 +603,9 @@
       "typeVersion": 1.1,
       "position": [
         288,
-        752
+        704
       ],
-      "id": "0051f1a7-cce4-4c30-9a5a-f6dce308a45a",
+      "id": "9266686d-56cb-4e41-88c7-c427296859d6",
       "name": "Weekly Insights",
       "retryOnFail": true,
       "waitBetweenTries": 5000,
@@ -655,10 +625,78 @@
       "typeVersion": 2,
       "position": [
         64,
-        752
+        704
       ],
-      "id": "613effe4-8472-4c6c-9599-9ba8b47422f1",
+      "id": "67cc7f37-cdfe-4526-a67e-a5bdabc61262",
       "name": "Calculate Weekly Stats"
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = $('Calculate Weekly Stats').first().json.stats;\nconst esc = x => String(x ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');\n\n// AI text with a safe fallback, so the digest still sends if Gemini fails\nlet ai = {};\ntry {\n  const t = ($json?.content?.parts || []).map(p => p.text || '').join('').replace(/```json|```/gi, '').trim();\n  ai = JSON.parse(t);\n} catch (e) { ai = {}; }\nconst headline = s.total === 0 ? 'A quiet week: no feedback was processed.' : (ai.headline || `${s.total} feedback emails were processed this week.`);\nconst insights = s.total === 0 ? [] : (Array.isArray(ai.insights) ? ai.insights.slice(0, 3) : []);\nconst focus = s.total === 0 ? '' : (ai.recommended_focus || '');\n\nconst trend = s.change_pct === null ? 'no data last week' : `${s.change_pct >= 0 ? '▲' : '▼'} ${Math.abs(s.change_pct)}% vs last week`;\nconst card = (label, value, color = '#111827') => `<td style=\"padding:12px;text-align:center;background:#f9fafb;border-radius:6px\"><div style=\"font-size:24px;font-weight:bold;color:${color}\">${esc(value)}</div><div style=\"font-size:11px;color:#6b7280;margin-top:2px\">${label}</div></td>`;\n\nconst countTable = (title, obj) => {\n  const rows = Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td style=\"padding:4px 8px\">${esc(k)}</td><td style=\"padding:4px 8px;text-align:right\"><b>${v}</b></td></tr>`).join('');\n  return `<h3 style=\"margin:22px 0 6px 0;font-size:14px\">${title}</h3><table style=\"width:100%;border-collapse:collapse;font-size:14px\">${rows || '<tr><td style=\"padding:4px 8px;color:#6b7280\">none</td></tr>'}</table>`;\n};\n\nconst issueRows = s.top_issues.map(i => {\n  const delta = i.count - i.last_week;\n  const arrow = delta > 0 ? `<span style=\"color:#b91c1c\">▲ +${delta}</span>` : delta < 0 ? `<span style=\"color:#15803d\">▼ ${delta}</span>` : '–';\n  return `<tr><td style=\"padding:4px 8px\">${esc(i.name)}</td><td style=\"padding:4px 8px;text-align:right\"><b>${i.count}</b></td><td style=\"padding:4px 8px;text-align:right\">${arrow}</td></tr>`;\n}).join('');\n\nconst itemList = (title, arr, accent) => arr.length ? `<h3 style=\"margin:22px 0 6px 0;font-size:14px;color:${accent}\">${title}</h3>` +\n  arr.map(i => `<div style=\"border-left:4px solid ${accent};background:#f9fafb;padding:8px 12px;margin-bottom:8px;font-size:13px\"><b>${esc(i.product)}</b> · ${esc(i.severity)} · ${esc(i.customer)}<br>${esc(i.summary)}</div>`).join('') : '';\n\nconst html = `\n<div style=\"font-family:Arial,Helvetica,sans-serif;max-width:680px;margin:auto;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden\">\n  <div style=\"background:#1f2937;color:#fff;padding:16px 20px\">\n    <div style=\"font-size:12px;letter-spacing:1px\">FEEDBACKRADAR · WEEKLY DIGEST</div>\n    <div style=\"font-size:18px;font-weight:bold;margin-top:4px\">${esc(s.period_start)} → ${esc(s.period_end)}</div>\n  </div>\n  <div style=\"padding:20px\">\n    <p style=\"font-size:16px;margin:0 0 14px 0\"><b>${esc(headline)}</b></p>\n    <table style=\"width:100%;border-spacing:8px 0\"><tr>\n      ${card('TOTAL · ' + trend, s.total)}\n      ${card('NEED REVIEW', s.review_pending, s.review_pending ? '#ca8a04' : '#111827')}\n      ${card('CHURN RISK', s.churn_count, s.churn_count ? '#b91c1c' : '#111827')}\n      ${card('CRITICAL / HIGH', s.urgent_items.length, s.urgent_items.length ? '#ea580c' : '#111827')}\n    </tr></table>\n    ${insights.length ? `<h3 style=\"margin:22px 0 6px 0;font-size:14px\">Key insights</h3><ul style=\"font-size:14px;padding-left:20px;margin:0\">${insights.map(i => `<li style=\"margin-bottom:4px\">${esc(i)}</li>`).join('')}</ul>` : ''}\n    ${focus ? `<p style=\"background:#eff6ff;padding:10px 14px;border-radius:6px;font-size:14px;margin-top:14px\"><b>Suggested focus:</b> ${esc(focus)}</p>` : ''}\n    ${countTable('By category', s.by_category)}\n    ${countTable('By severity', s.by_severity)}\n    ${countTable('Top products', Object.fromEntries(s.top_products.map(p => [p.name, p.count])))}\n    <h3 style=\"margin:22px 0 6px 0;font-size:14px\">Recurring issues (vs last week)</h3>\n    <table style=\"width:100%;border-collapse:collapse;font-size:14px\">${issueRows || '<tr><td style=\"padding:4px 8px;color:#6b7280\">none</td></tr>'}</table>\n    ${itemList('Critical / high severity items', s.urgent_items, '#ea580c')}\n    ${itemList('Churn-risk customers', s.churn_items, '#b91c1c')}\n    <p style=\"margin-top:22px;font-size:13px\"><a href=\"https://docs.google.com/spreadsheets/d/18UBt-NDM5Zf8wj0wQx6XtZPW1_2zhFbeRgSQI8Udb38/edit\">Open the full feedback log</a></p>\n  </div>\n</div>`;\n\nreturn { json: { digest_subject: `[FeedbackRadar] Weekly Digest | ${s.period_start} to ${s.period_end} | ${s.total} items`, digest_html: html } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        704
+      ],
+      "id": "29980194-1ab2-4ca4-8cba-1121e5e76fc7",
+      "name": "Build Digest Email"
+    },
+    {
+      "parameters": {
+        "sendTo": "rk.gopika34+product@gmail.com",
+        "subject": "={{ $json.digest_subject }}",
+        "message": "={{ $json.digest_html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        704
+      ],
+      "id": "bcf259d2-02fb-411a-ab00-f7109ed73568",
+      "name": "Send Weekly Digest",
+      "webhookId": "5888afb7-2435-4ad1-b7a1-40b956c64c5a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "y9zhgsRyPBAOBXYW",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# WORKFLOW 1: CUSTOMER FEEDBACK INTELLIGENCE",
+        "height": 112,
+        "width": 976
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -432,
+        -416
+      ],
+      "id": "c3662950-3235-4cf2-ab11-d66b0f94e838",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# WORKFLOW 2: WEEKLY FEEDBACK DIGEST\n",
+        "height": 112,
+        "width": 976
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        432
+      ],
+      "id": "a5a42035-8145-4b34-8664-ac0995718c61",
+      "name": "Sticky Note1"
     }
   ],
   "pinData": {},
@@ -770,11 +808,6 @@
         ]
       ]
     },
-    "Weekly Insights": {
-      "main": [
-        []
-      ]
-    },
     "Calculate Weekly Stats": {
       "main": [
         [
@@ -785,19 +818,45 @@
           }
         ]
       ]
+    },
+    "Weekly Insights": {
+      "main": [
+        [
+          {
+            "node": "Build Digest Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Digest Email": {
+      "main": [
+        [
+          {
+            "node": "Send Weekly Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
-    "availableInMCP": false
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1
   },
-  "versionId": "feae73b0-17bf-4ba9-a350-2c765c12a43d",
+  "versionId": "f2cb37b4-ac56-46ce-a99b-6bfd065bd5e4",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f7432ea83f3ef50b37c817fa24d60489f449d3c22556251d82b4d09763c34a63"
   },
-  "id": "wtLdqYAqvBBQueLY",
+  "id": "UILEyJ9j5YKN9ASW",
   "tags": []
 }
