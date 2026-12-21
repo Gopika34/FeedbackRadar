@@ -122,6 +122,7 @@
             }
           ]
         },
+        "jsonOutput": true,
         "builtInTools": {},
         "options": {}
       },
@@ -348,8 +349,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "expected_result",
@@ -358,8 +358,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "actual_result",
@@ -368,8 +367,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "environment",
@@ -378,8 +376,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "error_message",
@@ -388,8 +385,34 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "repeat_count",
+              "displayName": "repeat_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "escalated",
+              "displayName": "escalated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "escalation_reason",
+              "displayName": "escalation_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
             }
           ],
           "attemptToConvertTypes": false,
@@ -400,7 +423,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        848,
+        1344,
         64
       ],
       "id": "164ef2c8-158b-47f8-8a15-c9c1581283bb",
@@ -497,8 +520,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        848,
-        -256
+        1328,
+        -336
       ],
       "id": "cd83c651-15da-4599-bf05-163ca12cc330",
       "name": "Switch"
@@ -507,7 +530,7 @@
       "parameters": {
         "sendTo": "your-email+engineering@gmail.com",
         "subject": "=[FeedbackRadar] {{ $json.severity.toUpperCase() }} BUG \n {{ $json.product }} \n {{ $json.subject }}",
-        "message": "=Summary: {{ $json.summary }}<br>\nProduct: {{ $json.product }}<br>\nSeverity: {{ $json.severity }}<br>\nCustomer: {{ $json.customer_email }}<br>\nSuggested reply: {{ $json.suggested_reply }}<br><br>\n<b>Bug report</b><br>\nSteps to reproduce: {{ $json.reproduction_steps }}<br>\nExpected: {{ $json.expected_result }}<br>\nActual: {{ $json.actual_result }}<br>\nEnvironment: {{ $json.environment }}<br>\nError message: {{ $json.error_message }}",
+        "message": "={{ $json.repeat_count > 0 ? '<b>🔁 Repeat reporter:</b> ' + $json.escalation_reason + '<br><br>' : '' }}\n\nSummary: {{ $json.summary }}<br>\nProduct: {{ $json.product }}<br>\nSeverity: {{ $json.severity }}<br>\nCustomer: {{ $json.customer_email }}<br>\nSuggested reply: {{ $json.suggested_reply }}<br><br>\n<b>Bug report</b><br>\nSteps to reproduce: {{ $json.reproduction_steps }}<br>\nExpected: {{ $json.expected_result }}<br>\nActual: {{ $json.actual_result }}<br>\nEnvironment: {{ $json.environment }}<br>\nError message: {{ $json.error_message }}",
         "options": {
           "appendAttribution": false
         }
@@ -515,8 +538,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        1424,
-        -432
+        1664,
+        -496
       ],
       "id": "31673d89-03a2-4005-8c41-524ca1b37c9d",
       "name": "Alert Engineering",
@@ -540,8 +563,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        1504,
-        -240
+        1664,
+        -320
       ],
       "id": "38b0c27a-02f4-4147-a832-1b88a984c232",
       "name": "Alert Product",
@@ -557,7 +580,7 @@
       "parameters": {
         "sendTo": "your-email+support@gmail.com",
         "subject": "=[FeedbackRadar] {{ $json.severity.toUpperCase() }} BUG \n {{ $json.product }} \n {{ $json.subject }}",
-        "message": "=Summary: {{ $json.summary }}<br>\nProduct: {{ $json.product }}<br>\nSeverity: {{ $json.severity }}<br>\nCustomer: {{ $json.customer_email }}<br>\nSuggested reply: {{ $json.suggested_reply }}",
+        "message": "={{ $json.repeat_count > 0 ? '<b>🔁 Repeat reporter:</b> ' + $json.escalation_reason + '<br><br>' : '' }}\nSummary: {{ $json.summary }}<br>\nProduct: {{ $json.product }}<br>\nSeverity: {{ $json.severity }}<br>\nCustomer: {{ $json.customer_email }}<br>\nSuggested reply: {{ $json.suggested_reply }}",
         "options": {
           "appendAttribution": false
         }
@@ -565,8 +588,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        1360,
-        64
+        1664,
+        -144
       ],
       "id": "da21b703-a4c6-4ff2-a73c-dada0f421fb9",
       "name": "Alert Support",
@@ -799,8 +822,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        1088,
-        -448
+        1664,
+        -640
       ],
       "id": "f83d4e31-8b72-4efd-85dd-29635431ed81",
       "name": "If"
@@ -834,8 +857,8 @@
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
       "position": [
-        1424,
-        -624
+        1936,
+        -752
       ],
       "id": "30509919-8f53-4ba2-8295-4e7df0407882",
       "name": "Create GitHub Issue",
@@ -849,6 +872,52 @@
         }
       },
       "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Feedback",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        -64
+      ],
+      "id": "f6f30407-ee0f-4acd-8993-1fb22c4f58a2",
+      "name": "Read sender history",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8BeUYh5qvCFr4loW",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// The emails being processed in this run (already classified)\nconst emails = $('Parse AI Output').all().map(i => i.json);\n\n// All rows from the log. The Sheets node runs once per email, so remove duplicates.\nconst seen = new Set();\nconst history = [];\nfor (const item of $input.all()) {\n  const r = item.json;\n  if (!r || !r.email_id || seen.has(r.email_id)) continue;\n  seen.add(r.email_id);\n  history.push(r);\n}\n\nconst norm = v => String(v ?? '').trim().replace(/^'/, '').toLowerCase();\nconst DAY = 86400000, WINDOW = 30 * DAY;\nconst levels = ['low', 'medium', 'high', 'critical'];\nconst oneUp = s => levels[Math.min(levels.indexOf(s) + 1, levels.length - 1)];\nconst atLeast = (s, min) => levels.indexOf(s) >= levels.indexOf(min) ? s : min;\n\nreturn emails.map(e => {\n  const out = { ...e, repeat_count: 0, escalated: false, escalation_reason: '' };\n  const who = norm(e.customer_email);\n  const actionable = ['bug', 'complaint'].includes(e.category) && !e.review_required && levels.includes(e.severity);\n  if (!who || !actionable) return { json: out };\n\n  // this customer's earlier reports from the last 30 days (not counting this email)\n  const mine = history.filter(r => {\n    if (r.email_id === e.email_id || norm(r.customer_email) !== who) return false;\n    const t = new Date(r.processed_at || r.received_at).getTime();\n    return isNaN(t) || Date.now() - t <= WINDOW;\n  });\n\n  const group = norm(e.issue_group), prod = norm(e.product);\n  const same = mine.filter(r =>\n    (group && group !== 'none' && norm(r.issue_group) === group) ||\n    (prod && prod !== 'unknown' && norm(r.product) === prod && ['bug', 'complaint'].includes(norm(r.category)))\n  );\n  out.repeat_count = same.length;\n\n  let sev = e.severity;\n  const reasons = [];\n  if (same.length >= 2) { sev = 'critical'; reasons.push(`Report #${same.length + 1} from this customer about the same problem`); }\n  else if (same.length === 1) { sev = oneUp(sev); reasons.push('Second report from this customer about the same problem'); }\n  if (e.churn_risk && mine.length >= 1) { sev = atLeast(sev, 'high'); reasons.push('Churn signal from a returning customer'); }\n\n  if (reasons.length) {\n    out.escalation_reason = reasons.join('; ');\n    if (sev !== e.severity) {\n      out.escalated = true;\n      out.escalation_reason += ` (severity ${e.severity} -> ${sev})`;\n      out.severity = sev;\n    }\n  }\n  return { json: out };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        -64
+      ],
+      "id": "d2ddfc12-8a3e-43d8-803c-acac91a015a4",
+      "name": "Apply Repeat Logic"
     }
   ],
   "pinData": {},
@@ -901,12 +970,7 @@
       "main": [
         [
           {
-            "node": "Switch",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Append or update row in sheet",
+            "node": "Read sender history",
             "type": "main",
             "index": 0
           }
@@ -918,6 +982,11 @@
         [
           {
             "node": "If",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert Engineering",
             "type": "main",
             "index": 0
           }
@@ -1013,16 +1082,42 @@
             "index": 0
           }
         ],
+        []
+      ]
+    },
+    "Create GitHub Issue": {
+      "main": [
+        []
+      ]
+    },
+    "Read sender history": {
+      "main": [
         [
           {
-            "node": "Alert Engineering",
+            "node": "Apply Repeat Logic",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Create GitHub Issue": {
+    "Apply Repeat Logic": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
       "main": [
         []
       ]
@@ -1037,7 +1132,7 @@
     "timezone": "Asia/Kolkata",
     "callerPolicy": "workflowsFromSameOwner"
   },
-  "versionId": "507d5f48-093e-4e9b-a193-e7d97b155c1c",
+  "versionId": "ed531636-b8e1-4923-b031-ad64cc889969",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f7432ea83f3ef50b37c817fa24d60489f449d3c22556251d82b4d09763c34a63"
