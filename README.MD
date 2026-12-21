@@ -1,4 +1,5 @@
 # FeedbackRadar
+
 ### AI-Powered Customer Feedback Intelligence & Issue Management
 
 [![Automation](https://img.shields.io/badge/Automation-n8n-orange)](https://n8n.io/)
@@ -6,11 +7,11 @@
 [![Language](https://img.shields.io/badge/Logic-JavaScript-yellow)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Integrations](https://img.shields.io/badge/Integrations-Gmail%20%7C%20Sheets%20%7C%20GitHub-green)](https://github.com/)
 
-FeedbackRadar is an AI-powered customer feedback intelligence and issue management automation system that transforms unstructured customer emails into structured, actionable product insights.
+FeedbackRadar is an AI-powered customer feedback intelligence and issue management system that transforms unstructured customer emails into structured, actionable product insights.
 
-Built using **n8n, Google Gemini, Groq, JavaScript, Gmail, Google Sheets, and GitHub**, the system automates customer feedback classification, severity assessment, intelligent team routing, recurring issue detection, GitHub issue management, and feedback analytics.
+Built with **n8n, Google Gemini, Groq, JavaScript, Gmail, Google Sheets, and GitHub**, it automates feedback classification, severity assessment, team routing, recurring issue detection, GitHub issue management, and feedback analytics.
 
-It helps engineering, product, and support teams identify important customer problems, prioritize recurring issues, and maintain visibility throughout the issue resolution lifecycle.
+The system connects customer communication with engineering operations, helping teams identify important problems, prioritize recurring reports, and track issues through to customer notification.
 
 ---
 
@@ -24,52 +25,55 @@ It helps engineering, product, and support teams identify important customer pro
 6. [Workflow 3 - GitHub Issue Resolution Monitoring](#6-workflow-3--github-issue-resolution-monitoring)
 7. [Outage Spike Detection](#7-outage-spike-detection)
 8. [Technology Stack](#8-technology-stack)
-9. [Database Design](#9-database-design)
-10. [AI Processing and Model Configuration](#10-ai-processing-and-model-configuration)
+9. [Data Storage and Schema](#9-data-storage-and-schema)
+10. [AI Processing and Reliability](#10-ai-processing-and-reliability)
 11. [Installation and Setup](#11-installation-and-setup)
-12. [Credentials and Environment Configuration](#YOUR_SHEET_ID)
-13. [Reliability and Error Handling](#13-reliability-and-error-handling)
-14. [Future Enhancements](#14-future-enhancements)
+12. [Security and Configuration](#12-security-and-configuration)
+13. [Future Enhancements](#13-future-enhancements)
+14. [Project Outcome](#14-project-outcome)
 
 ---
 
 ## 1. Project Overview
 
-Customer feedback frequently arrives through emails containing unstructured descriptions of bugs, feature requests, complaints, and suggestions.
+Customer feedback often arrives through emails containing bug reports, feature requests, complaints, and suggestions. Manually understanding their importance, assigning them to the right teams, and tracking their resolution becomes increasingly difficult as feedback volume grows.
 
-Manually reviewing these messages, identifying their severity, assigning them to teams, and tracking their resolution can be time-consuming.
-
-FeedbackRadar addresses this challenge through an automated AI-driven workflow.
+FeedbackRadar addresses this challenge through three connected automation workflows.
 
 ### Project Objectives
 
 - Convert unstructured customer emails into structured feedback records.
-- Classify feedback using large language models.
-- Identify severity, sentiment, product, and potential churn risk.
-- Detect recurring customer issues and escalate important reports.
-- Automatically route feedback to relevant teams.
-- Create and maintain GitHub issues for high-priority bugs.
-- Identify potential widespread issues through customer reporting patterns.
-- Track issue resolution and notify affected customers.
-- Generate weekly reports containing actionable feedback insights.
+- Classify feedback and extract relevant information using AI.
+- Identify severity, sentiment, product, and explicit churn signals.
+- Detect recurring reports from the same customer.
+- Prioritize issues using customer history and escalation rules.
+- Route feedback to the appropriate teams.
+- Create or update GitHub issues for eligible bug reports.
+- Detect potential widespread issues through customer reporting patterns.
+- Monitor engineering progress and notify affected customers.
+- Generate weekly feedback analytics and AI-assisted insights.
 
 ### End-to-End Processing
 
 ```mermaid
 flowchart TD
-    A["Customer Feedback"] --> B["Email Collection"]
+    A["Customer Feedback"] --> B["Gmail Collection"]
     B --> C["AI Classification"]
-    C --> D["Data Validation"]
+    C --> D["Validation & Extraction"]
     D --> E["Customer History Analysis"]
-    E --> F["Severity and Escalation"]
+    E --> F["Severity & Escalation"]
     F --> G[("Google Sheets")]
-    G --> H["Team Notifications"]
+
+    F --> H["Team Notifications"]
     F --> I["GitHub Issue Management"]
-    F --> J["Outage Detection"]
-    I --> K["Issue Resolution Monitoring"]
-    K --> L["Customer Follow-up"]
-    G --> M["Weekly Analytics"]
-    M --> N["Weekly Email Digest"]
+    F --> J["Outage Spike Detection"]
+
+    G --> K["Weekly Feedback Analytics"]
+    K --> L["AI-Generated Insights"]
+    L --> M["Weekly Email Digest"]
+
+    G --> N["GitHub Resolution Monitoring"]
+    N --> O["Customer Resolution Notification"]
 ```
 
 ---
@@ -78,28 +82,26 @@ flowchart TD
 
 | Feature | Description |
 |---|---|
-| AI Feedback Classification | Categorizes customer emails into bugs, feature requests, complaints, and praise. |
-| Multi-Provider AI Integration | Integrates Google Gemini and Groq for AI-powered processing. |
-| Severity Assessment | Classifies issues as critical, high, medium, or low. |
-| Sentiment Analysis | Identifies positive, neutral, and negative customer sentiment. |
-| Bug Information Extraction | Extracts reproduction steps, expected results, actual results, environment, and error messages. |
-| Confidence-Based Review | Flags uncertain or incomplete AI classifications for human review. |
-| Customer Churn Detection | Identifies explicit cancellation or switching intent. |
-| Intelligent Team Routing | Routes feedback to engineering, product, and support teams. |
-| Repeat Customer Detection | Identifies recurring reports from the same customer within a 30-day window. |
-| Automatic Severity Escalation | Escalates recurring issues based on customer history and churn signals. |
-| GitHub Integration | Creates issues or adds comments to matching existing issues. |
-| Outage Spike Detection | Detects three different customers reporting the same issue within one hour. |
-| Resolution Monitoring | Tracks GitHub issue status and sends customer notifications when issues are completed. |
-| Weekly Analytics | Generates feedback statistics, comparisons, and AI-assisted insights. |
+| AI Feedback Classification | Categorizes emails into bugs, feature requests, complaints, and praise. |
+| Multi-Provider AI Integration | Uses Gemini as the primary provider with Groq as an alternative processing path. |
+| Structured Information Extraction | Extracts product, severity, sentiment, issue group, and technical bug details. |
+| Response Validation | Parses and validates AI-generated responses before downstream processing. |
+| Customer History Analysis | Evaluates recurring reports from the same customer within a 30-day window. |
+| Severity Escalation | Uses qualifying repeat reports and explicit churn signals to prioritize issues. |
+| Intelligent Team Routing | Routes bugs, feature requests, and complaints to the appropriate teams. |
+| GitHub Issue Management | Creates new issues or comments on matching existing issues. |
+| Outage Spike Detection | Identifies potential widespread issues from reports by three different customers within one hour. |
+| Resolution Monitoring | Tracks GitHub issue status and sends customer resolution notifications. |
+| Weekly Feedback Analytics | Calculates category, severity, sentiment, and recurring-issue statistics. |
+| Automated Weekly Digest | Delivers AI-assisted feedback insights through Gmail. |
 
 ---
 
 ## 3. System Architecture
 
-FeedbackRadar follows a modular workflow architecture using n8n as the central orchestration platform.
+FeedbackRadar uses **n8n for workflow orchestration** and **JavaScript for core processing and business logic**.
 
-The system consists of three primary automation workflows, with outage detection operating as part of the customer feedback processing pipeline.
+The system is organized into six functional layers.
 
 ### 3.1 High-Level Architecture
 
@@ -108,21 +110,32 @@ flowchart TB
     subgraph INPUT["INPUT LAYER"]
         A["Customer Emails"]
         B["Gmail"]
+        A --> B
     end
 
     subgraph AI["AI PROCESSING LAYER"]
         C["Email Normalization"]
         D["Google Gemini"]
-        E["Groq"]
-        F["AI Response Parsing"]
+        E["Groq Alternative Path"]
+        F["Shared Response Parser"]
         G["Classification Validation"]
+
+        C --> D
+        D -. "Processing failure" .-> E
+        D --> F
+        E --> F
+        F --> G
     end
 
     subgraph LOGIC["BUSINESS LOGIC LAYER"]
         H["Customer History Analysis"]
-        I["Severity Escalation"]
+        I["Repeat Detection & Escalation"]
         J["Team Routing"]
         K["Outage Spike Detection"]
+
+        G --> H --> I
+        I --> J
+        I --> K
     end
 
     subgraph DATA["DATA LAYER"]
@@ -138,190 +151,167 @@ flowchart TB
     subgraph ANALYTICS["ANALYTICS LAYER"]
         P["Weekly Statistics"]
         Q["AI Insights"]
-        R["Weekly Email Digest"]
+        R["Weekly Digest"]
     end
 
-    A --> B --> C
-    C --> D
-    C --> E
-    D --> F
-    E --> F
-    F --> G --> H --> I
+    B --> C
     I --> L
-    I --> J
-    I --> K
     J --> M
     I --> N
     K --> M
     L --> O
-    O --> M
     L --> P --> Q --> R
-
-    style AI fill:#eaf2ff,stroke:#3974c6,color:#172b4d
-    style DATA fill:#e9f8ef,stroke:#31965c,color:#173d29
-    style ANALYTICS fill:#f3edff,stroke:#8055bf,color:#33204e
 ```
 
-*The Gemini and Groq branches represent the AI provider integrations; their actual execution and fallback order depend on the configured n8n model connections.*
-
-### 3.2 Architecture Layers
+### 3.2 Architecture Responsibilities
 
 | Layer | Responsibility |
 |---|---|
-| Input Layer | Collects incoming customer feedback through Gmail. |
-| AI Processing Layer | Uses Gemini and Groq integrations for AI-powered analysis. |
-| Business Logic Layer | Handles classification validation, customer history, escalation, and routing. |
-| Data Layer | Maintains structured feedback records in Google Sheets. |
-| Integration Layer | Connects Gmail notifications and GitHub issue management. |
-| Analytics Layer | Calculates weekly statistics and generates feedback insights. |
+| Input | Collects incoming customer feedback through Gmail. |
+| AI Processing | Performs classification, information extraction, parsing, and validation. |
+| Business Logic | Handles customer history, repeat detection, escalation, routing, and outage detection. |
+| Data | Stores structured feedback and issue-tracking information in Google Sheets. |
+| Integrations | Connects Gmail notifications and GitHub issue management. |
+| Analytics | Calculates feedback statistics and generates weekly insights. |
 
 ---
 
 ## 4. Workflow 1 - Customer Feedback Intelligence
 
-**Objective:** Automatically process incoming customer emails, extract meaningful information, identify recurring issues, and route feedback to the appropriate teams.
+**Objective:** Transform incoming customer emails into structured feedback records, identify recurring issues, and initiate appropriate team and engineering actions.
 
-### Architecture Diagram
+### 4.1 Workflow Architecture
 
 ```mermaid
 flowchart TD
     A(["Gmail Trigger"]) --> B["Get a Message"]
     B --> C["Normalize Email"]
-    C --> D["AI Model Processing"]
-    D --> E["Parse AI Output"]
-    E --> F["Validate Classification"]
-    F --> G["Read Customer History"]
-    G --> H["Apply Repeat and Escalation Logic"]
-    H --> I["Save / Update Google Sheets"]
 
-    H --> J["Outage Spike Detection"]
-    I --> K{"Team Routing"}
+    C --> D["Google Gemini"]
+    D -->|"Processing Failure"| E["Groq Alternative Path"]
 
-    K -->|Bug| L["Engineering Notification"]
-    K -->|Feature| M["Product Notification"]
-    K -->|Complaint| N["Support Notification"]
-    K -->|Praise| O["No Team Alert"]
-    K -->|Manual Review| P["Human Review"]
+    D --> F["Shared AI Response Parser"]
+    E --> F
 
-    L --> Q{"High or Critical?"}
-    Q -->|Yes| R["Check Existing GitHub Issue"]
-    R --> S{"Matching Issue Exists?"}
-    S -->|Yes| T["Add Comment"]
-    S -->|No| U["Create GitHub Issue"]
-    T --> V["Update Issue Reference"]
-    U --> V
-    V --> I
+    F --> G["Validate Classification"]
+    G --> H["Read Customer History"]
+    H --> I["Repeat Detection & Escalation"]
 
-    style D fill:#dbeafe,stroke:#2563eb,color:#111827
-    style H fill:#fef3c7,stroke:#d97706,color:#111827
-    style I fill:#dcfce7,stroke:#16a34a,color:#111827
+    I --> J["Save / Update Google Sheets"]
+    I --> K["Outage Spike Detection"]
+
+    J --> L{"Team Routing"}
+
+    L -->|"Bug"| M["Engineering"]
+    L -->|"Feature"| N["Product"]
+    L -->|"Complaint"| O["Support"]
+    L -->|"Praise"| P["Log Only"]
+    L -->|"Unusable Result"| Q["Manual Review"]
+
+    M --> R{"High or Critical?"}
+    R -->|"Yes"| S["Check Existing GitHub Issue"]
+
+    S --> T{"Matching Issue Exists?"}
+    T -->|"Yes"| U["Add Comment"]
+    T -->|"No"| V["Create GitHub Issue"]
+
+    U --> W["Update Issue Reference"]
+    V --> W
+    W --> J
 ```
 
-### Processing Pipeline
+### 4.2 Processing Pipeline
 
-**Step 1: Email Collection**
+#### 1. Email Collection
 
-- Gmail Trigger monitors incoming emails with the configured feedback label.
-- Get a Message retrieves the complete email.
-- Normalize Email extracts:
-  - Email ID
-  - Thread ID
-  - Sender address
-  - Subject
-  - Message body
-  - Received timestamp
+The Gmail Trigger monitors incoming messages using the configured feedback label.
 
-**Step 2: AI-Powered Analysis**
+The retrieval and normalization stages extract:
 
-The email content is passed to the configured AI model integration.
+- Email ID and thread ID.
+- Customer email address.
+- Subject and message body.
+- Original received timestamp.
 
-The AI analyzes the customer message and generates structured JSON containing:
+#### 2. AI-Powered Analysis
 
-- `category`
-- `product`
-- `severity`
-- `sentiment`
-- `summary`
-- `issue_group`
-- `churn_risk`
-- `confidence`
-- `review_required`
-- `suggested_reply`
-- `reproduction_steps`
-- `expected_result`
-- `actual_result`
-- `environment`
-- `error_message`
+Google Gemini processes the customer message and generates structured feedback data.
 
-**Step 3: Classification Validation**
+Groq provides an alternative processing path when the primary AI processing fails. Successful outputs from both paths are passed through a shared parsing and validation stage.
 
-The Parse AI Output JavaScript node:
+#### 3. Response Parsing and Validation
 
-- Parses the model response.
-- Validates allowed category, severity, sentiment, and issue-group values.
-- Detects invalid or incomplete responses.
-- Identifies low-confidence classifications.
-- Generates reasons for manual review.
-- Sanitizes spreadsheet-bound text to prevent formula injection.
+JavaScript parses and validates the AI response.
 
-**Step 4: Customer History Analysis**
+The extracted fields include:
 
-The workflow retrieves previous reports from the feedback database.
+- Category, product, severity, and sentiment.
+- Summary and standardized issue group.
+- Churn risk and classification confidence.
+- Suggested customer reply.
+- Bug reproduction steps.
+- Expected and actual results.
+- Environment and error message.
 
-It compares incoming feedback against customer history to identify recurring problems.
+Invalid values, missing information, and unusable responses are handled before downstream processing.
 
-- Examines a 30-day history window.
-- Identifies matching customer reports.
+#### 4. Customer History and Escalation
+
+The workflow retrieves previous feedback records and evaluates customer history.
+
+- Examines previous reports within a 30-day window.
+- Evaluates matching customer and issue records.
 - Tracks repeat counts.
-- Escalates severity when recurring problems are detected.
-- Considers explicit churn signals during escalation.
+- Applies severity escalation when qualifying repeat reports are detected.
+- Considers explicit cancellation or switching intent.
 
-**Step 5: Feedback Storage**
+#### 5. Feedback Storage
 
-The processed record is inserted or updated in Google Sheets.
+Validated records are inserted or updated in Google Sheets.
 
 The Gmail `email_id` is used as the matching key to prevent duplicate records for the same email.
 
-**Step 6: Intelligent Team Routing**
+#### 6. Intelligent Team Routing
 
 | Feedback Category | Destination |
 |---|---|
 | Bug | Engineering |
 | Feature Request | Product |
-| Complaint | Support Lead |
-| Praise | No notification |
-| Uncertain Classification | Manual Review |
+| Complaint | Support |
+| Praise | Stored without team notification |
+| Unusable AI Result | Manual Review |
 
-**Step 7: GitHub Issue Management**
+Manual review acts as the final fallback when automated processing cannot produce a usable result.
 
-High and critical severity bug reports can be linked to GitHub issues.
+#### 7. GitHub Issue Management
 
-The workflow:
+Eligible high- and critical-severity bug reports are connected to engineering issues.
 
-1. Checks for a matching existing issue.
-2. Adds a comment when an appropriate issue already exists.
-3. Creates a new issue when no matching issue is found.
-4. Stores the GitHub issue reference for further tracking.
+1. Search for a matching existing GitHub issue.
+2. Add a comment if a matching issue exists.
+3. Create a new issue when no suitable match is found.
+4. Store the GitHub issue reference in Google Sheets.
 
 ---
 
 ## 5. Workflow 2 - Weekly Feedback Digest
 
-**Objective:** Generate a weekly report that helps teams understand customer feedback trends, recurring problems, and product risks.
+**Objective:** Provide teams with a consolidated view of customer feedback trends, recurring problems, and product risks.
 
-### Architecture Diagram
+### 5.1 Workflow Architecture
 
 ```mermaid
 flowchart TD
-    A(["Every Monday - 9 AM"]) --> B["Read Feedback Log"]
+    A(["Monday - 9 AM Schedule"]) --> B["Read Feedback Log"]
+
     B --> C["Calculate Weekly Statistics"]
 
-    C --> D["Feedback Category Analysis"]
-    C --> E["Severity and Sentiment Analysis"]
+    C --> D["Category Analysis"]
+    C --> E["Severity & Sentiment Analysis"]
     C --> F["Recurring Issue Analysis"]
-    C --> G["Churn and Urgent Feedback"]
+    C --> G["Churn & Urgent Feedback"]
 
-    D --> H["Prepare Aggregate Insights"]
+    D --> H["Aggregate Insights"]
     E --> H
     F --> H
     G --> H
@@ -329,154 +319,139 @@ flowchart TD
     H --> I["AI Weekly Insights"]
     I --> J["Build HTML Digest"]
     J --> K["Send Weekly Email"]
-
-    style C fill:#dbeafe,stroke:#2563eb,color:#111827
-    style I fill:#ede9fe,stroke:#7c3aed,color:#111827
-    style K fill:#dcfce7,stroke:#16a34a,color:#111827
 ```
 
-### Processing Pipeline
+### 5.2 Processing Pipeline
 
-**Step 1: Scheduled Execution**
+#### 1. Scheduled Execution
 
-The Schedule Trigger executes the workflow every Monday at 9 AM.
+The Schedule Trigger initiates the workflow every Monday at 9 AM.
 
-**Step 2: Retrieve Feedback**
+#### 2. Feedback Retrieval
 
-Google Sheets retrieves the previously processed customer feedback records.
+Google Sheets provides the previously processed feedback records.
 
-**Step 3: Calculate Weekly Statistics**
+#### 3. Weekly Statistics
 
-JavaScript processes the records and calculates:
+JavaScript calculates:
 
-- Total feedback received in the last seven days.
+- Total feedback received during the last seven days.
 - Comparison against the previous seven days.
-- Feedback distribution by category.
-- Severity distribution.
-- Sentiment distribution.
-- Top reported products.
-- Most frequent issue groups.
+- Category and severity distribution.
+- Customer sentiment distribution.
+- Frequently reported products and issue groups.
 - Recurring customer problems.
 - Pending manual reviews.
 - Churn-risk reports.
 - Critical and high-severity feedback.
 
-**Step 4: AI-Generated Insights**
+#### 4. AI-Generated Insights
 
-The weekly insights stage uses aggregate statistics to generate observations and recommendations for the product team.
+Aggregated statistics are passed to the AI insights stage to identify important observations, emerging patterns, and potential product improvements.
 
-Potential outputs include:
+#### 5. Digest Generation and Delivery
 
-- Weekly headline.
-- Key feedback observations.
-- Emerging issue patterns.
-- Suggested areas of product improvement.
+The Build Digest Email JavaScript node generates a formatted HTML report containing statistics, comparisons, and AI-generated observations.
 
-**Step 5: HTML Report Generation**
-
-The Build Digest Email JavaScript node generates a formatted HTML report containing weekly statistics, comparisons, and insights.
-
-**Step 6: Email Delivery**
-
-Gmail sends the completed weekly digest to the configured recipients.
+Gmail delivers the completed weekly digest to the configured recipients.
 
 ---
 
 ## 6. Workflow 3 - GitHub Issue Resolution Monitoring
 
-**Objective:** Monitor GitHub issues created from customer feedback and automatically inform affected customers when their reported problems are resolved.
+**Objective:** Connect engineering issue progress with customer communication by monitoring GitHub issues and notifying affected customers when their reported problems are completed.
 
-### Architecture Diagram
+### 6.1 Workflow Architecture
 
 ```mermaid
 flowchart TD
     A(["Scheduled Trigger"]) --> B["Read Tracked Issues"]
+
     B --> C["Extract GitHub Issue Numbers"]
     C --> D["Retrieve GitHub Issue Status"]
     D --> E["Match Feedback Records"]
 
     E --> F{"Issue Closed?"}
 
-    F -->|No| G["Continue Monitoring"]
-    F -->|Yes| H{"Closed as Completed?"}
+    F -->|"No"| G["Continue Monitoring"]
+    F -->|"Yes"| H{"Closed as Completed?"}
 
-    H -->|No| I["Update Issue Status"]
-    H -->|Yes| J["Check Notification Status"]
+    H -->|"No"| I["Update Issue Status"]
+    H -->|"Yes"| J["Check Notification Status"]
 
-    J --> K["Send Resolution Email"]
-    K --> L["Update Google Sheets"]
+    J --> K{"Already Notified?"}
 
-    G --> L
-    I --> L
+    K -->|"Yes"| L["Skip Notification"]
+    K -->|"No"| M["Send Resolution Email"]
 
-    style D fill:#dbeafe,stroke:#2563eb,color:#111827
-    style K fill:#dcfce7,stroke:#16a34a,color:#111827
+    M --> N["Update Notification Timestamp"]
+
+    G --> O["Update Google Sheets"]
+    I --> O
+    L --> O
+    N --> O
 ```
 
-### Processing Pipeline
+### 6.2 Processing Pipeline
 
 1. A scheduled trigger initiates resolution monitoring.
-2. Google Sheets provides records associated with tracked GitHub issues.
-3. JavaScript extracts the unique issue numbers.
-4. GitHub API retrieves the latest status of each issue.
-5. The workflow matches GitHub issues with their corresponding feedback records.
-6. Closed issues are checked for completion status.
-7. Customers associated with completed issues receive resolution notifications.
+2. Google Sheets provides feedback records associated with tracked GitHub issues.
+3. JavaScript extracts unique issue numbers.
+4. GitHub retrieves the latest issue status.
+5. GitHub issues are matched with their corresponding feedback records.
+6. Closed issues are checked to determine whether they represent completed work.
+7. Eligible customers receive resolution notifications.
 8. Google Sheets is updated with the latest issue status and notification timestamp.
 
-The notification process checks existing notification records to avoid repeatedly notifying the same customer about the same issue.
+Existing notification records are checked to prevent duplicate customer follow-ups.
 
-This creates a feedback loop between customer reporting, engineering issue tracking, and customer communication.
+This creates a feedback-to-resolution tracking process between customers and engineering teams.
 
 ---
 
 ## 7. Outage Spike Detection
 
-Outage spike detection is an additional capability integrated into the customer feedback processing workflow.
+Outage spike detection operates as part of Workflow 1.
 
-**Objective:** Identify possible widespread product problems by detecting multiple independent customers reporting the same issue within a short period.
+**Objective:** Identify potential widespread product issues by detecting multiple independent customers reporting matching problems within a short period.
 
-### Architecture Diagram
+### 7.1 Detection Architecture
 
 ```mermaid
 flowchart TD
     A["Processed Feedback"] --> B["Validate Feedback Type"]
-    B --> C{"Bug or Complaint?"}
-    C -->|No| D["Skip Detection"]
-    C -->|Yes| E["Check Previous Reports"]
 
-    E --> F["Filter Last 1 Hour"]
-    F --> G["Group by Issue Type"]
+    B --> C{"Bug or Complaint?"}
+
+    C -->|"No"| D["Skip Detection"]
+    C -->|"Yes"| E["Read Previous Reports"]
+
+    E --> F["Filter Previous 1 Hour"]
+    F --> G["Group Matching Issues"]
     G --> H["Count Unique Customers"]
 
     H --> I{"Three Different Customers?"}
-    I -->|No| J["No Outage Alert"]
-    I -->|Yes| K["Possible Outage Detected"]
 
-    K --> L["Send Engineering Alert"]
+    I -->|"No"| J["No Outage Alert"]
+    I -->|"Yes"| K["Possible Outage Detected"]
 
-    style K fill:#fee2e2,stroke:#dc2626,color:#111827
-    style L fill:#fef3c7,stroke:#d97706,color:#111827
+    K --> L["Notify Engineering"]
 ```
 
-### Detection Logic
-
-The detection mechanism:
+### 7.2 Detection Logic
 
 1. Processes eligible bug and complaint reports.
-2. Filters reports received within the previous hour.
+2. Examines reports received within the previous hour.
 3. Groups reports using standardized issue classifications.
-4. Applies product matching for broad issue groups.
+4. Applies product matching where relevant.
 5. Counts unique customer email addresses.
-6. Sends an engineering notification when the current report brings the count to exactly three different customers.
+6. Triggers an engineering alert when the current report brings the count to three different customers.
 
-### Example
+**Example:** If three different customers report login failures within one hour, FeedbackRadar identifies a potential widespread login issue and sends an engineering alert.
 
-If three different customers report login failures within one hour, FeedbackRadar identifies a possible widespread login problem and sends an alert to the engineering team.
+The alert includes the issue group, affected customer count, product information, and relevant feedback summary.
 
-The alert includes the relevant issue group, affected customer count, product information, and feedback summary.
-
-**Important:** This mechanism identifies a possible outage from customer feedback patterns. It does not independently verify application uptime or infrastructure health.
+> **Note:** This mechanism identifies potential incidents through customer reporting patterns. It does not independently monitor application uptime or infrastructure health.
 
 ---
 
@@ -484,121 +459,98 @@ The alert includes the relevant issue group, affected customer count, product in
 
 | Technology | Role |
 |---|---|
-| **n8n** | Workflow automation, orchestration, scheduling, and integration management. |
-| **Google Gemini** | AI-powered customer feedback analysis and classification. |
-| **Groq** | Additional AI model provider for language-model processing. |
-| **JavaScript** | Data normalization, validation, repeat detection, escalation, outage detection, and analytics. |
-| **Gmail API** | Customer feedback collection and automated email notifications. |
-| **Google Sheets API** | Structured feedback storage, customer history, and issue tracking. |
-| **GitHub API** | Issue creation, comments, and issue resolution monitoring. |
-| **JSON** | Structured AI responses and workflow data exchange. |
-| **Mermaid** | System architecture and workflow documentation. |
+| n8n | Workflow automation, orchestration, and scheduling. |
+| Google Gemini | Primary AI-powered feedback analysis. |
+| Groq | Alternative AI processing provider. |
+| JavaScript | Validation, business logic, repeat detection, escalation, and analytics. |
+| Gmail API | Feedback collection and automated email notifications. |
+| Google Sheets API | Feedback storage, customer history, and issue tracking. |
+| GitHub API | Issue creation, comments, and resolution monitoring. |
+| JSON | Structured AI responses and workflow data exchange. |
+| Mermaid | Architecture and workflow documentation. |
 
 ---
 
-## 9. Database Design
+## 9. Data Storage and Schema
 
-Google Sheets is used as the central feedback database.
+Google Sheets acts as the central data store for processed feedback and issue-tracking information.
 
-The primary `Feedback` worksheet maintains customer feedback, AI analysis results, escalation information, manual review status, and GitHub issue references.
+### 9.1 Feedback Record Structure
 
-### 9.1 Feedback Database Schema
-
-| Column | Description |
+| Field | Description |
 |---|---|
-| `email_id` | Unique Gmail message identifier and matching key. |
-| `thread_id` | Gmail conversation/thread identifier. |
+| `email_id` | Unique Gmail message identifier. |
+| `thread_id` | Gmail conversation identifier. |
 | `received_at` | Original email received timestamp. |
-| `customer_email` | Email address of the customer. |
+| `customer_email` | Customer email address. |
 | `subject` | Original email subject. |
 | `category` | Bug, feature, complaint, or praise. |
-| `product` | Product or feature associated with the feedback. |
+| `product` | Associated product or feature. |
 | `severity` | Critical, high, medium, or low. |
 | `sentiment` | Positive, neutral, or negative. |
-| `summary` | Concise AI-generated feedback summary. |
+| `summary` | Concise feedback summary. |
 | `issue_group` | Standardized issue classification. |
-| `churn_risk` | Indicates explicit cancellation or switching intent. |
-| `confidence` | AI classification confidence level. |
-| `review_required` | Indicates whether manual review is necessary. |
-| `routed_to` | Team or review destination. |
-| `suggested_reply` | Suggested response to the customer. |
-| `parse_error` | Indicates whether AI response parsing failed. |
-| `processed_at` | Timestamp when feedback was processed. |
-| `reproduction_steps` | Customer-reported steps to reproduce a bug. |
+| `churn_risk` | Explicit cancellation or switching intent. |
+| `confidence` | AI classification confidence. |
+| `review_required` | Manual review requirement. |
+| `routed_to` | Assigned team or review destination. |
+| `suggested_reply` | Suggested customer response. |
+| `parse_error` | AI parsing or validation error indicator. |
+| `processed_at` | Feedback processing timestamp. |
+| `reproduction_steps` | Customer-reported reproduction steps. |
 | `expected_result` | Expected application behaviour. |
 | `actual_result` | Actual application behaviour. |
-| `environment` | Reported browser, OS, device, or app version. |
-| `error_message` | Customer-reported error message. |
-| `repeat_count` | Number of matching previous reports. |
-| `escalated` | Indicates whether the issue was escalated. |
-| `escalation_reason` | Reason for severity escalation. |
-| `review_reason` | Explanation for requiring manual review. |
-| `review_status` | Manual review status, such as pending. |
+| `environment` | Reported device, browser, OS, or version. |
+| `error_message` | Reported technical error. |
+| `repeat_count` | Matching previous report count. |
+| `escalated` | Escalation indicator. |
+| `escalation_reason` | Reason for escalation. |
+| `review_reason` | Explanation for manual review. |
+| `review_status` | Manual review status. |
 | `issue_status` | Tracked GitHub issue status. |
-| `notified_at` | Timestamp of customer resolution notification. |
 | `issue_number` | Associated GitHub issue number. |
+| `notified_at` | Customer resolution notification timestamp. |
 
-### 9.2 Data Processing Rules
+### 9.2 Data Handling Rules
 
 - `email_id` is used for append-or-update operations.
-- Non-bug feedback does not require bug-specific reproduction fields.
-- Missing bug details are represented as `unknown` where applicable.
-- Feedback requiring human review receives a pending review status.
-- GitHub issue references connect customer feedback with engineering work.
-- Issue notification timestamps help prevent duplicate customer follow-ups.
+- Original email timestamps are used for time-based analysis.
+- Missing technical details are handled without assuming information customers did not provide.
+- Review-required records maintain their review status.
+- GitHub references connect feedback records with engineering issues.
+- Notification timestamps help prevent repeated resolution emails.
 
 ---
 
-## 10. AI Processing and Model Configuration
+## 10. AI Processing and Reliability
 
-FeedbackRadar integrates two AI model providers:
+FeedbackRadar integrates Gemini and Groq to process customer feedback and generate structured outputs.
 
-- **Google Gemini**
-- **Groq**
+### 10.1 AI Responsibilities
 
-These integrations provide access to language models for processing unstructured customer feedback.
-
-### AI Processing Responsibilities
-
-| Processing Task | Description |
+| Task | Description |
 |---|---|
 | Classification | Identifies the primary feedback category. |
 | Product Identification | Extracts the affected product or feature. |
 | Severity Assessment | Evaluates the impact of reported problems. |
 | Sentiment Analysis | Identifies customer sentiment. |
-| Issue Grouping | Assigns standardized issue labels. |
-| Churn Detection | Detects explicit cancellation or switching intent. |
-| Bug Extraction | Extracts technical details from bug reports. |
-| Suggested Reply | Generates a polite, non-committal response. |
-| Weekly Insights | Generates observations from aggregate feedback statistics. |
+| Issue Grouping | Assigns standardized issue classifications. |
+| Churn Detection | Identifies explicit cancellation or switching intent. |
+| Bug Extraction | Extracts technical information from bug reports. |
+| Suggested Reply | Generates a customer response draft. |
+| Weekly Insights | Generates observations from aggregate statistics. |
 
-### Classification Categories
+### 10.2 Reliability Measures
 
-| Category | Meaning |
-|---|---|
-| `bug` | Technical malfunction or product defect. |
-| `feature` | Request for new functionality or enhancement. |
-| `complaint` | Customer dissatisfaction without a clearly identified defect or feature request. |
-| `praise` | Primarily positive customer feedback. |
-
-### Severity Levels
-
-| Severity | Meaning |
-|---|---|
-| Critical | Major outage, data loss, security issue, or widespread failure. |
-| High | Important functionality is broken and significantly affects usage. |
-| Medium | An issue exists but a reasonable workaround is available. |
-| Low | Minor inconvenience, suggestion, praise, or non-urgent request. |
-
-### Confidence-Based Review
-
-The classification process uses three confidence levels:
-
-- High: Main category, product, and relevant details are clear.
-- Medium: Main intent is clear, but some details are ambiguous.
-- Low: Important information is missing, unclear, or contradictory.
-
-Low-confidence results and invalid model responses are routed for manual review.
+- Gemini and Groq provide alternative AI processing paths.
+- Successful outputs from both providers pass through a shared parsing stage.
+- JavaScript validates categories, severity, sentiment, and required fields.
+- Invalid or unusable AI responses are handled through error paths.
+- Manual review acts as the final fallback when automated processing cannot produce a usable result.
+- Spreadsheet-bound text is sanitized to reduce formula-injection risks.
+- Gmail message IDs support duplicate record prevention.
+- GitHub issue references support engineering issue tracking.
+- Notification timestamps help prevent duplicate customer communications.
 
 ---
 
@@ -606,8 +558,8 @@ Low-confidence results and invalid model responses are routed for manual review.
 
 ### Prerequisites
 
-- Node.js and npm for running n8n locally, if using the local installation method.
-- An n8n Cloud account or self-hosted n8n instance.
+- Node.js and npm for local n8n installation.
+- n8n Cloud or a self-hosted n8n instance.
 - Google account with Gmail and Google Sheets access.
 - Google Gemini API key.
 - Groq API key.
@@ -617,7 +569,6 @@ Low-confidence results and invalid model responses are routed for manual review.
 
 ```bash
 git clone https://github.com/Gopika34/FeedbackRadar.git
-
 cd FeedbackRadar
 ```
 
@@ -629,150 +580,87 @@ For a local installation:
 npx n8n
 ```
 
-Open:
+Open the n8n editor:
 
 ```text
 http://localhost:5678
 ```
 
-Alternatively, sign in to your n8n Cloud account.
+Alternatively, use n8n Cloud.
 
-### Step 3: Import the Workflow
+### Step 3: Import Workflows
 
 1. Open the n8n dashboard.
 2. Select the workflow import option.
-3. Import the exported `workflow.json` file.
-4. Review the imported nodes and connections.
-5. Confirm that all required integrations are available.
+3. Import the exported workflow JSON files.
+4. Review node configurations and connections.
+5. Verify the required integrations.
 
-### Step 4: Configure AI Providers
+### Step 4: Configure Credentials
 
-Configure the required model-provider credentials in n8n:
+Configure the following credentials in n8n:
 
-- Google Gemini API credentials.
-- Groq API credentials.
+- Google Gemini API.
+- Groq API.
+- Gmail OAuth2.
+- Google Sheets OAuth2.
+- GitHub API.
 
-Select the intended models and verify the corresponding connections in the workflow.
+### Step 5: Configure Integrations
 
-### Step 5: Configure Other Integrations
-
-Configure:
-
-- Gmail OAuth2 credentials.
-- Google Sheets OAuth2 credentials.
-- GitHub API credentials.
-
-### Step 6: Configure Workflow Settings
-
-Verify the following:
+Verify the following settings:
 
 - Gmail feedback label and filters.
-- Google Sheets spreadsheet and worksheet.
-- Gemini and Groq model settings.
-- GitHub repository owner and repository name.
+- Google Sheets spreadsheet and worksheet references.
+- Gemini and Groq model connections.
+- GitHub repository owner and name.
 - Team notification recipients.
 - Weekly digest recipient.
 - Schedule trigger settings.
 
-### Step 7: Test the System
+### Step 6: Test and Activate
 
-Send sample feedback emails representing:
+Test the workflows using sample feedback emails covering different categories, severity levels, repeat reports, AI provider failures, and potential outage scenarios.
 
-- Bug reports.
-- Feature requests.
-- Complaints.
-- Praise.
-- Repeated customer issues.
-- High and critical severity problems.
-- Possible outage scenarios.
-
-Verify that:
-
-1. AI classification is correct.
-2. Feedback is stored in Google Sheets.
-3. Manual review is triggered when necessary.
-4. Notifications reach the correct teams.
-5. GitHub issues are created or updated correctly.
-6. Weekly reports are generated.
-7. Resolution notifications are sent when appropriate.
-
-### Step 8: Activate the Workflows
-
-Once testing is complete, activate the required workflows and verify that scheduled executions are running correctly.
+Verify classification, storage, notifications, GitHub integration, weekly reporting, and resolution monitoring before activating the workflows.
 
 ---
 
-## 12. Credentials and Environment Configuration
+## 12. Security and Configuration
 
-FeedbackRadar currently uses n8n-managed credentials for external service authentication.
-
-It does not require a separate Python backend or `python-dotenv` configuration.
-
-| Credential | Purpose |
-|---|---|
-| Google Gemini API Key | Access to Gemini models. |
-| Groq API Key | Access to Groq-hosted models. |
-| Gmail OAuth2 | Reading customer emails and sending notifications. |
-| Google Sheets OAuth2 | Reading and updating feedback records. |
-| GitHub API Token | Creating issues, adding comments, and retrieving issue status. |
+External service credentials are managed through n8n's credential manager.
 
 ### Security Practices
 
-- Store credentials securely using n8n's credential manager.
 - Never hardcode API keys or access tokens in JavaScript nodes.
-- Never commit private credentials to GitHub.
-- Review exported workflow JSON before publishing.
-- Use appropriate repository permissions and API scopes.
+- Do not commit credentials or sensitive customer information.
+- Review exported workflow JSON files before publishing.
+- Use appropriate OAuth scopes and GitHub permissions.
+- Protect self-hosted n8n encryption keys and deployment configuration.
 - Avoid exposing customer information in public logs or reports.
 
-**Note:** If self-hosting n8n, its encryption key and deployment configuration should also be secured independently.
+The current architecture does not require a separate Python backend or `python-dotenv` configuration.
 
 ---
 
-## 13. Reliability and Error Handling
-
-FeedbackRadar incorporates several safeguards to improve processing reliability.
-
-| Area | Safeguard |
-|---|---|
-| AI Output | JSON parsing and allowed-value validation. |
-| Classification | Manual review for uncertain results. |
-| Missing Information | Explicit handling of unknown or incomplete values. |
-| Duplicate Feedback | Gmail message ID-based matching. |
-| Spreadsheet Security | Formula-injection protection. |
-| Repeat Reports | Customer history-based issue tracking. |
-| GitHub Integration | Existing issue checks before issue creation. |
-| Customer Notifications | Notification status tracking. |
-| Weekly Analytics | Fallback handling for AI insight parsing failures. |
-
-The system also separates customer-provided content from processing instructions to reduce the risk of prompt injection through incoming emails.
-
----
-
-## 14. Future Enhancements
+## 13. Future Enhancements
 
 Potential improvements include:
 
-- Semantic similarity-based issue matching using embeddings.
-- Slack integration for real-time team collaboration.
+- Semantic issue matching using embeddings.
+- Slack integration for team collaboration.
 - Interactive feedback analytics dashboard.
 - SLA and issue-resolution time tracking.
-- Advanced customer feedback trend detection.
-- Product-level sentiment and churn analytics.
-- Expanded MCP integrations for developer-tool automation.
-- More advanced duplicate detection across different customers.
+- Advanced cross-customer issue correlation.
+- Product-level churn and sentiment analytics.
 
 ---
 
-## Project Outcome
+## 14. Project Outcome
 
-FeedbackRadar demonstrates the practical application of AI, workflow automation, and external API integrations to solve a real-world customer feedback management problem.
+FeedbackRadar demonstrates how AI-powered analysis, workflow automation, and external API integrations can connect customer communication with engineering operations.
 
-By combining AI-based classification, customer-history analysis, automated team routing, GitHub issue management, outage detection, resolution monitoring, and weekly analytics, it transforms unstructured customer communication into actionable engineering and product intelligence.
-
-The system aims to reduce manual feedback triage, improve issue visibility, and create a more consistent feedback-to-resolution process.
-
----
+By combining structured feedback extraction, customer history analysis, severity escalation, GitHub issue management, outage spike detection, resolution monitoring, and weekly analytics, the system establishes an automated process from **customer feedback to engineering action and resolution communication**.
 
 **Repository:** [Gopika34/FeedbackRadar](https://github.com/Gopika34/FeedbackRadar)
 
