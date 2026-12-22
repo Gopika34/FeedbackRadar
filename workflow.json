@@ -12,7 +12,7 @@
         },
         "filters": {
           "labelIds": [
-            "Label_1765249499428430991"
+            "YOUR_LABEL_ID"
           ]
         }
       },
@@ -1555,7 +1555,9 @@
         "sendTo": "={{ $json._to }}",
         "subject": "={{ $json._subject }}",
         "message": "=Hi,<br><br> Thanks again for reporting: \"{{ $json._summary }}\"<br><br> Our team has marked this issue as resolved. If you still see the problem, just reply to this email and we'll take another look.<br><br> FeedbackRadar team",
-        "options": {}
+        "options": {
+          "appendAttribution": false
+        }
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
@@ -1934,7 +1936,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const norm = v => String(v ?? '').trim().replace(/^'/, '').toLowerCase();\nconst batch = $input.all().map(i => i.json);\nconst ids = new Set(batch.map(e => e.email_id));\nconst rows = $('Read sender history').all().map(i => i.json).filter(r => !ids.has(r.email_id));\nconst HOUR = 3600000, THRESHOLD = 3, BROAD = ['data_issue', 'ui_glitch'];\nconst out = [], earlier = [];\nfor (const e of batch) {\n  const group = norm(e.issue_group), prod = norm(e.product);\n  if (!['bug', 'complaint'].includes(e.category) || e.review_required || !group || ['none', 'other_issue'].includes(group)) continue;\n  const people = new Set([...rows, ...earlier]\n    .filter(r => norm(r.issue_group) === group && (!BROAD.includes(group) || norm(r.product) === prod)\n      && Date.now() - new Date(r.processed_at || r.received_at).getTime() <= HOUR)\n    .map(r => norm(r.customer_email)));\n  const before = people.size;\n  people.add(norm(e.customer_email));\n  if (before === THRESHOLD - 1 && people.size === THRESHOLD) out.push({ json: { ...e, spike_customers: THRESHOLD } });\n  earlier.push(e);\n}\nreturn out;"
+        "jsCode": "const norm = v => String(v ?? '').trim().replace(/^'/, '').toLowerCase();\nconst batch = $input.all().map(i => i.json);\nconst ids = new Set(batch.map(e => e.email_id));\nconst rows = $('Read sender history').all().map(i => i.json).filter(r => !ids.has(r.email_id));\nconst HOUR = 3600000, THRESHOLD = 3, BROAD = ['data_issue', 'ui_glitch'];\nconst out = [], earlier = [];\nfor (const e of batch) {\n  const group = norm(e.issue_group), prod = norm(e.product);\n  if (!['bug', 'complaint'].includes(e.category) || e.review_required || !group || ['none', 'other_issue'].includes(group)) continue;\n  const people = new Set([...rows, ...earlier]\n    .filter(r => norm(r.issue_group) === group && (!BROAD.includes(group) || norm(r.product) === prod)\n      && Date.now() - new Date(r.received_at || r.processed_at).getTime() <= HOUR)\n    .map(r => norm(r.customer_email)));\n  const before = people.size;\n  people.add(norm(e.customer_email));\n  if (before === THRESHOLD - 1 && people.size === THRESHOLD) out.push({ json: { ...e, spike_customers: THRESHOLD } });\n  earlier.push(e);\n}\nreturn out;"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -1972,14 +1974,14 @@
     },
     {
       "parameters": {
-        "content": "# WORKFLOW 3: OUTAGE SPIKE",
+        "content": "# WORKFLOW 3: GITHUB ISSUE RESOLUTION MONITORING",
         "height": 112,
-        "width": 976
+        "width": 1152
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -400,
+        -416,
         1200
       ],
       "id": "1aa1e758-0791-4ecd-bcb1-3c291e9415fb",
@@ -2671,7 +2673,7 @@
     "timezone": "Asia/Kolkata",
     "callerPolicy": "workflowsFromSameOwner"
   },
-  "versionId": "3524fdda-0e04-41a3-9b58-e5ca26c05fc0",
+  "versionId": "d1181734-7d18-4999-929e-392c6d7ebb78",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f7432ea83f3ef50b37c817fa24d60489f449d3c22556251d82b4d09763c34a63"

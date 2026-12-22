@@ -283,6 +283,8 @@ The Gmail `email_id` is used as the matching key to prevent duplicate records fo
 
 Manual review acts as the final fallback when automated processing cannot produce a usable result.
 
+Manual review items are flagged in Google Sheets and counted in the weekly digest.
+
 #### 7. GitHub Issue Management
 
 Eligible high- and critical-severity bug reports are connected to engineering issues.
@@ -335,8 +337,8 @@ Google Sheets provides the previously processed feedback records.
 
 JavaScript calculates:
 
-- Total feedback received during the last seven days.
-- Comparison against the previous seven days.
+- Total feedback in the previous completed week (Monday to Sunday, IST).
+- Comparison against the week before it.
 - Category and severity distribution.
 - Customer sentiment distribution.
 - Frequently reported products and issue groups.
@@ -365,31 +367,14 @@ Gmail delivers the completed weekly digest to the configured recipients.
 
 ```mermaid
 flowchart TD
-    A(["Scheduled Trigger"]) --> B["Read Tracked Issues"]
-
-    B --> C["Extract GitHub Issue Numbers"]
-    C --> D["Retrieve GitHub Issue Status"]
-    D --> E["Match Feedback Records"]
-
-    E --> F{"Issue Closed?"}
-
-    F -->|"No"| G["Continue Monitoring"]
-    F -->|"Yes"| H{"Closed as Completed?"}
-
-    H -->|"No"| I["Update Issue Status"]
-    H -->|"Yes"| J["Check Notification Status"]
-
-    J --> K{"Already Notified?"}
-
-    K -->|"Yes"| L["Skip Notification"]
-    K -->|"No"| M["Send Resolution Email"]
-
-    M --> N["Update Notification Timestamp"]
-
-    G --> O["Update Google Sheets"]
-    I --> O
-    L --> O
-    N --> O
+    A(["Every 15 Minutes"]) --> B["Read Open Tracked Issues"]
+    B --> C["Get GitHub Issue Status"]
+    C --> D{"Issue Closed?"}
+    D -->|"No"| E["Check Again Next Run"]
+    D -->|"Yes"| F{"Fixed and Not Yet Emailed?"}
+    F -->|"Yes"| G["Email Customer"]
+    F -->|"No"| H["Mark Closed in Sheet"]
+    G --> H
 ```
 
 ### 6.2 Processing Pipeline
@@ -403,7 +388,7 @@ flowchart TD
 7. Eligible customers receive resolution notifications.
 8. Google Sheets is updated with the latest issue status and notification timestamp.
 
-Existing notification records are checked to prevent duplicate customer follow-ups.
+Processed rows are marked closed, so later runs skip them and customers are not emailed again.
 
 This creates a feedback-to-resolution tracking process between customers and engineering teams.
 
@@ -518,7 +503,7 @@ Google Sheets acts as the central data store for processed feedback and issue-tr
 - Missing technical details are handled without assuming information customers did not provide.
 - Review-required records maintain their review status.
 - GitHub references connect feedback records with engineering issues.
-- Notification timestamps help prevent repeated resolution emails.
+- Closed status prevents repeated resolution emails.
 
 ---
 
@@ -545,12 +530,24 @@ FeedbackRadar integrates Gemini and Groq to process customer feedback and genera
 - Gemini and Groq provide alternative AI processing paths.
 - Successful outputs from both providers pass through a shared parsing stage.
 - JavaScript validates categories, severity, sentiment, and required fields.
-- Invalid or unusable AI responses are handled through error paths.
+- Invalid AI output is flagged for manual review; failed AI calls follow the fallback path.
 - Manual review acts as the final fallback when automated processing cannot produce a usable result.
 - Spreadsheet-bound text is sanitized to reduce formula-injection risks.
 - Gmail message IDs support duplicate record prevention.
 - GitHub issue references support engineering issue tracking.
-- Notification timestamps help prevent duplicate customer communications.
+- Closed issue status prevents duplicate customer emails.
+
+### 10.3 Models and Fallbacks
+
+- **Gemini (`gemini-3.5-flash-lite`):** primary model, chosen for its free tier and suitability for short classification.
+- **Groq (`openai/gpt-oss-20b`):** fallback from a separate provider.
+
+| Failure | Behaviour |
+|---|---|
+| Gemini call fails | Groq processes the email |
+| Both AI calls fail | Manual review record is created |
+| Both weekly AI calls fail | Digest is still sent with statistics |
+| GitHub issue creation fails | Flow continues without an issue link |
 
 ---
 
@@ -592,7 +589,7 @@ Alternatively, use n8n Cloud.
 
 1. Open the n8n dashboard.
 2. Select the workflow import option.
-3. Import the exported workflow JSON files.
+3. Import `workflow.json`.
 4. Review node configurations and connections.
 5. Verify the required integrations.
 
@@ -617,6 +614,7 @@ Verify the following settings:
 - Team notification recipients.
 - Weekly digest recipient.
 - Schedule trigger settings.
+- Replace the `YOUR_SHEET_ID`, `YOUR_LABEL_ID` and `your-email` placeholders.
 
 ### Step 6: Test and Activate
 
@@ -628,7 +626,8 @@ Verify classification, storage, notifications, GitHub integration, weekly report
 
 ## 12. Security and Configuration
 
-External service credentials are managed through n8n's credential manager.
+- External service credentials are managed through n8n's credential manager.
+- Environment variables: `GENERIC_TIMEZONE` and `TZ` (both `Asia/Kolkata`) control scheduling. API keys are stored in n8n credentials.
 
 ### Security Practices
 
@@ -640,6 +639,20 @@ External service credentials are managed through n8n's credential manager.
 - Avoid exposing customer information in public logs or reports.
 
 The current architecture does not require a separate Python backend or `python-dotenv` configuration.
+
+---
+
+## Test Cases
+
+| Input | Expected result |
+|---|---|
+| Login broken | Engineering alert and GitHub issue |
+| Dark mode request | Product alert |
+| Slow support complaint | Support alert |
+| Praise | Logged only |
+| Vague email | Manual review |
+| 3 customers, same issue, 1 hour | Outage alert |
+| Issue closed as completed | Customer emailed once |
 
 ---
 
