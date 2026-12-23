@@ -541,6 +541,8 @@ FeedbackRadar integrates Gemini and Groq to process customer feedback and genera
 
 - **Gemini (`gemini-3.5-flash-lite`):** primary model, chosen for its free tier and suitability for short classification.
 - **Groq (`openai/gpt-oss-20b`):** fallback from a separate provider.
+- The brief suggests the Claude API. I used Gemini (free tier) with Groq as fallback to keep the project free to run.
+
 
 | Failure | Behaviour |
 |---|---|
@@ -666,6 +668,22 @@ Potential improvements include:
 - SLA and issue-resolution time tracking.
 - Advanced cross-customer issue correlation.
 - Product-level churn and sentiment analytics.
+
+---
+
+## Screenshots
+
+### Feedback log (Google Sheets)
+![Feedback log](screenshots/sheet.png)
+
+### Auto-created GitHub issues
+![GitHub issues](screenshots/issues.png)
+
+### Engineering alert email
+![Alert email](screenshots/alert.png)
+
+### Weekly digest (sample run)
+![Weekly digest](screenshots/digest.png)
 
 ---
 

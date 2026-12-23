@@ -1059,7 +1059,8 @@
           "id": "f5dtJXtfDlsPR6zT",
           "name": "GitHub account"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
